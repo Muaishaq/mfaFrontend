@@ -41,3 +41,9 @@ docs/constitution.md
 docs/architecture.md
 docs/specification.md
 docs/todo.md
+
+# Test results and coverage
+test-results/
+playwright-report/
+coverage/
+.nyc_output/
