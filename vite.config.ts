@@ -10,4 +10,8 @@ export default defineConfig({
   tanstackStart: {
     server: { entry: "server" },
   },
+  // Pin Nitro to Vercel so production builds are not Cloudflare/Netlify output.
+  nitro: {
+    preset: "vercel",
+  },
 });
