@@ -10,4 +10,10 @@ export default defineConfig({
   tanstackStart: {
     server: { entry: "server" },
   },
+  // Deploying to Netlify, not Cloudflare — override the vite-tanstack-config default
+  // (cloudflare-module) so Nitro emits the netlify-specific server function and
+  // _redirects/_headers alongside the dist/ client build instead.
+  nitro: {
+    preset: "netlify",
+  },
 });
