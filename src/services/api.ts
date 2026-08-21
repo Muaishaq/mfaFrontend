@@ -2,7 +2,9 @@ import axios from "axios";
 import { getAccessToken } from "@/context/AuthContext";
 
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
+  baseURL: import.meta.env.VITE_API_URL || (() => {
+    throw new Error('VITE_API_URL environment variable is required. Please set it in your .env.local file.');
+  })(),
   headers: { "Content-Type": "application/json" },
   withCredentials: true,
 });
