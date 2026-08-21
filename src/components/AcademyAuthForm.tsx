@@ -172,13 +172,13 @@ export function AcademyAuthForm({
         <FloatField label="Password" type="password" value={password} onChange={setPassword} rgb={rgb} showToggle />
         {isLogin && (
           <div className="-mt-1 text-right">
-            <button
-              type="button"
+            <Link
+              to="/auth/forgot-password"
               className="text-xs underline"
               style={{ color: `rgba(${rgb}, 0.9)` }}
             >
               Forgot password?
-            </button>
+            </Link>
           </div>
         )}
         {!isLogin && (
