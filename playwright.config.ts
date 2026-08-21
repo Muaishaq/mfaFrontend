@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:8080',
+    baseURL: process.env.BASE_URL || 'https://mfa-frontend-ten.vercel.app',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
@@ -26,9 +26,10 @@ export default defineConfig({
       use: { ...devices['Desktop Safari'] },
     },
   ],
-  webServer: {
-    command: 'npm run dev',
-    url: 'http://localhost:8080',
-    reuseExistingServer: !process.env.CI,
-  },
+  // webServer disabled for live deployment testing
+  // webServer: {
+  //   command: 'npm run dev',
+  //   url: 'http://localhost:8080',
+  //   reuseExistingServer: !process.env.CI,
+  // },
 });
