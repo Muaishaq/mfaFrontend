@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useAuth } from "@/context/AuthContext";
+import { Eye, EyeOff } from "lucide-react";
 
 type Variant = "forex" | "tech";
 type Mode = "login" | "register";
@@ -16,20 +17,25 @@ function FloatField({
   value,
   onChange,
   rgb,
+  showToggle = false,
 }: {
   label: string;
   type: string;
   value: string;
   onChange: (v: string) => void;
   rgb: string;
+  showToggle?: boolean;
 }) {
   const [focused, setFocused] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const active = focused || value.length > 0;
+  const inputType = showToggle && type === "password" ? (showPassword ? "text" : "password") : type;
+
   return (
     <label className="relative block">
       <input
         required
-        type={type}
+        type={inputType}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onFocus={() => setFocused(true)}
@@ -38,6 +44,7 @@ function FloatField({
         style={{
           border: `1px solid rgba(${rgb}, ${focused ? 0.65 : 0.3})`,
           boxShadow: focused ? `0 0 0 3px rgba(${rgb}, 0.15)` : "none",
+          paddingRight: showToggle ? "2.5rem" : "0.75rem",
         }}
       />
       <span
@@ -52,6 +59,16 @@ function FloatField({
       >
         {label}
       </span>
+      {showToggle && type === "password" && (
+        <button
+          type="button"
+          onClick={() => setShowPassword(!showPassword)}
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition-colors"
+          style={{ marginTop: "0.25rem" }}
+        >
+          {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+        </button>
+      )}
     </label>
   );
 }
@@ -152,7 +169,7 @@ export function AcademyAuthForm({
           <FloatField label="Full name" type="text" value={name} onChange={setName} rgb={rgb} />
         )}
         <FloatField label="Email" type="email" value={email} onChange={setEmail} rgb={rgb} />
-        <FloatField label="Password" type="password" value={password} onChange={setPassword} rgb={rgb} />
+        <FloatField label="Password" type="password" value={password} onChange={setPassword} rgb={rgb} showToggle />
         {isLogin && (
           <div className="-mt-1 text-right">
             <button
@@ -165,7 +182,7 @@ export function AcademyAuthForm({
           </div>
         )}
         {!isLogin && (
-          <FloatField label="Confirm password" type="password" value={confirm} onChange={setConfirm} rgb={rgb} />
+          <FloatField label="Confirm password" type="password" value={confirm} onChange={setConfirm} rgb={rgb} showToggle />
         )}
 
         {error && (
